@@ -41,6 +41,11 @@ const ADMIN_LINKS = [
   { href: '/webhooks', label: 'Webhooks' },
 ];
 
+/**
+ * Renders the app's primary navigation and session controls.
+ * This component accepts no props; render it in the app shell as
+ * `<Navigation />`.
+ */
 const Navigation = () => {
   const { state, user, logout } = useSession();
   const { mode, setMode } = useAccessibility();

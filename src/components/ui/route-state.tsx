@@ -159,6 +159,18 @@ export function RouteEmptyState({
 /*                               Error State                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Displays a route-level error with optional primary and secondary actions.
+ * Pass a required `title` and `description`; each optional action has a
+ * `label`, `onClick`, and optional `icon` and `variant`.
+ *
+ * @example
+ * <RouteErrorState
+ *   title="Unable to load"
+ *   description="Please try again."
+ *   primaryAction={{ label: 'Retry', onClick: retry }}
+ * />
+ */
 export function RouteErrorState({
   title,
   description,
