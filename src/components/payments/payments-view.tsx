@@ -154,6 +154,12 @@ function SafeExplorerLink({
   );
 }
 
+/**
+ * Renders the payments workspace with URL-synced filters and payment details.
+ *
+ * Takes no props. Render it within the app's React Query provider as
+ * `<PaymentsView />`.
+ */
 export function PaymentsView() {
   const [urlState, setUrlState] = useUrlSync(URL_DEFAULTS);
 

@@ -36,7 +36,7 @@ function renderWithQuery(ui: React.ReactElement) {
   );
 }
 
-describe('PaymentsView empty state', () => {
+describe('PaymentsView states', () => {
   beforeEach(() => {
     mockFetchPayments.mockReset();
   });
@@ -56,6 +56,41 @@ describe('PaymentsView empty state', () => {
       screen.getByText(
         'As soon as payments are processed, they will appear here.'
       )
+    ).toBeInTheDocument();
+  });
+
+  it('renders the default view with returned payment records', async () => {
+    mockFetchPayments.mockResolvedValue({
+      items: [
+        {
+          id: 'pay_123',
+          outageId: null,
+          type: 'reward',
+          amount: '15.00',
+          amountValue: 15,
+          assetCode: 'USDC',
+          transactionHash: null,
+          fromAddress: null,
+          toAddress: 'GCLIENT',
+          status: 'CONFIRMED',
+          createdAt: '2026-07-28T11:00:00Z',
+        },
+      ],
+      total: 1,
+      page: 1,
+      page_size: 20,
+    });
+
+    renderWithQuery(<PaymentsView />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Payments' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('tablist', { name: 'Payment views' })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'View payment pay_123' })
     ).toBeInTheDocument();
   });
 });
